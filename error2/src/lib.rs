@@ -188,10 +188,10 @@
 //!         r"(?s)^.+MyError: error",
 //!         r"\n    at .+\.rs:\d+:\d+",
 //!         r"\n    at .+\.rs:\d+:\d+",
-//!         r"\nstd::io::error::Error: not found$",
+//!         r"\n(?:std|core)::io::error::Error: not found$",
 //!     ))
 //!     .unwrap();
-//!     assert!(re.is_match(msg.as_ref()));
+//!     assert!(re.is_match(msg.as_ref()), "{msg}");
 //! }
 //! # }
 //! ```

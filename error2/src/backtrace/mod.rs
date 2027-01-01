@@ -75,10 +75,10 @@ const _: () = {
 ///     let re = Regex::new(concat!(
 ///         r"(?s)^.+TestError: test error",
 ///         r"\n    at .+\.rs:\d+:\d+",
-///         r"\nstd::io::error::Error: file not found$",
+///         r"\n(?:std|core)::io::error::Error: file not found$",
 ///     ))
 ///     .unwrap();
-///     assert!(re.is_match(msg.as_ref()));
+///     assert!(re.is_match(msg.as_ref()), "{msg}");
 /// }
 /// ```
 ///
@@ -144,10 +144,10 @@ const _: () = {
 ///         r"\n    at .+\.rs:\d+:\d+",
 ///         r"\n.+ConfigError: Failed to read: config\.toml",
 ///         r"\n    at .+\.rs:\d+:\d+",
-///         r"\nstd::io::error::Error: No such file or directory \(os error 2\)$",
+///         r"\n(?:std|core)::io::error::Error: No such file or directory \(os error 2\)$",
 ///     ))
 ///     .unwrap();
-///     assert!(re.is_match(msg.as_ref()));
+///     assert!(re.is_match(msg.as_ref()), "{msg}");
 /// }
 /// ```
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -266,10 +266,10 @@ impl Backtrace {
     ///     let re = Regex::new(concat!(
     ///         r"(?s)^.+TestError: test error",
     ///         r"\n    at .+\.rs:\d+:\d+",
-    ///         r"\nstd::io::error::Error: file not found$",
+    ///         r"\n(?:std|core)::io::error::Error: file not found$",
     ///     ))
     ///     .unwrap();
-    ///     assert!(re.is_match(msg.as_ref()));
+    ///     assert!(re.is_match(msg.as_ref()), "{msg}");
     /// }
     /// ```
     pub fn error_message(&self) -> Box<str> {
