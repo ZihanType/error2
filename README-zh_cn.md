@@ -11,7 +11,7 @@
 
 ```toml
 [dependencies]
-error2 = "0.14.1"
+error2 = "0.14.2"
 ```
 
 ## 用法
