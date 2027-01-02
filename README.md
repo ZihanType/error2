@@ -11,7 +11,7 @@ Error handling library with backtrace support and ergonomic error conversion.
 
 ```toml
 [dependencies]
-error2 = "0.14.0"
+error2 = "0.14.1"
 ```
 
 ## Usage

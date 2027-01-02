@@ -17,7 +17,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! error2 = "0.14.0"
+//! error2 = "0.14.1"
 //! ```
 //!
 //! Define your error types:
